@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-lightning-fork
 category: bitcoin
 name: Lightning Fork
-version: "0.21.8-beta-blake2b.24.1.0"
+version: "0.21.8-beta-blake2b.24.2.0"
 tagline: A Lightning Network node for the Bitcoin BLAKE2b chain
 description: >-
   Lightning Fork is LND with the changes needed to follow the Bitcoin BLAKE2b
@@ -83,6 +83,35 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
+  - The bridge prices from NonKYC. The Neoxa exchange was breached and has
+  closed, and since then a bridge following the market has quoted nothing,
+  because it read its price from Neoxa. It now reads NonKYC's BTCB2_BTC
+  order book, checks it against NonKYC's BTCB2_USDT book over the BTC
+  price, and quotes nothing while NonKYC's price is more than 10% from
+  CoinCodex's. Fiat amounts and the market rate that SHA256 invoice
+  payments are checked against come from NonKYC too (fiat from CoinCodex
+  while NonKYC cannot be read).
+
+  - Resized channels: after a resize that raises the channel reserve, a
+  peer that missed one message about the resize is no longer sent an error
+  for a payment the old reserve allows, and this node's own payments keep
+  both the old and the new reserve on the connection where it changes.
+  These follow the reserve rules agreed with the Core Lightning port.
+
+  - A new channel could be force closed after a reconnection: when
+  Lightning Fork's first update on it was a fee change and the connection
+  dropped at the wrong moment, it lost that update on restart and then
+  refused the peer's valid signature. Fixed from upstream LND, which rates
+  it critical.
+
+  - Channel backups use rclone 1.76.0, a security update: it stops
+  trusting a set of compromised certificate authorities and refuses a
+  redirect from HTTPS to plain HTTP.
+
+
+  From 0.21.8-beta-blake2b.24.1.0, if you are updating from an earlier
+  version:
+
   - Channels that stayed "opening" after their funding transaction
   confirmed, and force closes that stayed waiting after their closing
   transaction confirmed, on a node without a transaction index such as one
