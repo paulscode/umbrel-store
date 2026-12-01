@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-pickhash
 category: bitcoin
 name: Pickhash
-version: "0.1.8.1"
+version: "0.1.8.2"
 tagline: Rent Bitcoin hashrate on your own terms
 description: >-
   Pickhash rents SHA-256 (AsicBoost) or BLAKE2b hashrate from MiningRigRentals
@@ -80,9 +80,9 @@ defaultUsername: ""
 defaultPassword: ""
 deterministicPassword: true
 releaseNotes: >-
-  The browser tab now shows where you are and what Pickhash is doing, for
-  example "Dashboard · Autopilot · 2.25 PH/s · Pickhash", so you can see the
-  state of a session without switching to the tab. From contributor
-  theSeattleUnfreeze.
+  The converter now prices BTCB2 from NonKYC's BTCB2/USDT market, or from
+  CoinCodex while NonKYC can't be read. It read Neoxa's market, and the
+  Neoxa exchange was breached and has closed, so BLAKE2b sats had no fiat
+  price.
 submitter: Paul Lamb
 submission: https://github.com/paulscode/umbrel-store
