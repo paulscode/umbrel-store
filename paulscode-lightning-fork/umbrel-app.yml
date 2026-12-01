@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-lightning-fork
 category: bitcoin
 name: Lightning Fork
-version: "0.21.8-beta-blake2b.24.2.0"
+version: "0.21.8-beta-blake2b.24.2.1"
 tagline: A Lightning Network node for the Bitcoin BLAKE2b chain
 description: >-
   Lightning Fork is LND with the changes needed to follow the Bitcoin BLAKE2b
@@ -83,6 +83,14 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
+  - The payments list shows your newest payments. It showed the first 100
+  the node had made, so on a node with more, the latest never appeared
+  (from Kilombino).
+
+
+  From 0.21.8-beta-blake2b.24.2.0, if you are updating from an earlier
+  version:
+
   - The bridge prices from NonKYC. The Neoxa exchange was breached and has
   closed, and since then a bridge following the market has quoted nothing,
   because it read its price from Neoxa. It now reads NonKYC's BTCB2_BTC
