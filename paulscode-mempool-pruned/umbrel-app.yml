@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-mempool-pruned
 category: bitcoin
 name: Mempool Pruned
-version: "3.3.2.3"
+version: "3.3.2.4"
 tagline: A block explorer that works with a pruned Bitcoin node
 description: >-
   Run your own mempool.space against a pruned node. The official Mempool app
@@ -86,6 +86,24 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  BTCB2 prices come from NonKYC.
+
+
+  The Neoxa exchange was breached and has closed. On the BLAKE2b chain this
+  explorer read BTCB2's fiat price and its price history from Neoxa, so it
+  had no new BTCB2 prices. It now reads NonKYC's BTCB2/USDT market (USDT
+  taken as a dollar), with CoinCodex's price standing in while NonKYC can't
+  be read. Hours missing from the price history are filled in from NonKYC's
+  hourly prices; prices already recorded are kept.
+
+
+  On the SHA256 chain nothing changes. Nothing you have set changes, and no
+  reindex is needed.
+
+
+  IF YOU ARE UPDATING FROM 3.3.2.2 OR EARLIER, the notes from 3.3.2.3 also apply:
+
+
   Security update for the backend.
 
 
