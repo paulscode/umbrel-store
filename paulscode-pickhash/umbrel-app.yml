@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-pickhash
 category: bitcoin
 name: Pickhash
-version: "0.1.8.2"
+version: "0.1.8.3"
 tagline: Rent Bitcoin hashrate on your own terms
 description: >-
   Pickhash rents SHA-256 (AsicBoost) or BLAKE2b hashrate from MiningRigRentals
@@ -80,9 +80,11 @@ defaultUsername: ""
 defaultPassword: ""
 deterministicPassword: true
 releaseNotes: >-
-  The converter now prices BTCB2 from NonKYC's BTCB2/USDT market, or from
-  CoinCodex while NonKYC can't be read. It read Neoxa's market, and the
-  Neoxa exchange was breached and has closed, so BLAKE2b sats had no fiat
-  price.
+  The converter prices BTCB2 from NonKYC again. NonKYC renamed the coin's
+  ticker from BTCB2 to XBT on 2026-12-01, and its old BTCB2/USDT market
+  stopped answering, so the price came from CoinCodex alone. It now reads
+  NonKYC's XBT/USDT market, and only while NonKYC names that market Bitcoin
+  Blake2B, so a ticker later given to another coin is never read as this
+  one.
 submitter: Paul Lamb
 submission: https://github.com/paulscode/umbrel-store

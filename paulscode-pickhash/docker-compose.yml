@@ -8,7 +8,7 @@ services:
       APP_PORT: 3030
 
   web:
-    image: paulscode/pickhash:0.1.8.2@sha256:848b22afa52d5deda266de02424a31066e39f6f7e56a912201449690befe9530
+    image: paulscode/pickhash:0.1.8.3@sha256:26d02677c2654b390e3bf1d3874efd6b6dfe9ef1e4084d46bdada19a7d106ce0
     restart: on-failure
     # Give an in-flight rental purchase or extension time to be recorded before the stop.
     stop_grace_period: 60s

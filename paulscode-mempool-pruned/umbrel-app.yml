@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-mempool-pruned
 category: bitcoin
 name: Mempool Pruned
-version: "3.3.2.4"
+version: "3.3.2.5"
 tagline: A block explorer that works with a pruned Bitcoin node
 description: >-
   Run your own mempool.space against a pruned node. The official Mempool app
@@ -86,19 +86,34 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  BTCB2 prices come from NonKYC again.
+
+
+  NonKYC renamed the coin's ticker from BTCB2 to XBT on 2026-12-01, and its
+  BTCB2/USDT market stopped answering, so on the BLAKE2b chain this explorer's
+  BTCB2 prices came from CoinCodex alone and the price history got no new
+  hours. It now reads NonKYC's XBT/USDT market, and only while NonKYC names
+  that market Bitcoin Blake2B, so a ticker later given to another coin is
+  never read as this one. NonKYC kept the market's history under the new
+  name, so hours missed since the rename are filled in.
+
+
+  On the SHA256 chain nothing changes. Nothing you have set changes, and no
+  reindex is needed.
+
+
+  IF YOU ARE UPDATING FROM 3.3.2.3 OR EARLIER, the notes from 3.3.2.4 also apply:
+
+
   BTCB2 prices come from NonKYC.
 
 
   The Neoxa exchange was breached and has closed. On the BLAKE2b chain this
   explorer read BTCB2's fiat price and its price history from Neoxa, so it
-  had no new BTCB2 prices. It now reads NonKYC's BTCB2/USDT market (USDT
-  taken as a dollar), with CoinCodex's price standing in while NonKYC can't
-  be read. Hours missing from the price history are filled in from NonKYC's
-  hourly prices; prices already recorded are kept.
-
-
-  On the SHA256 chain nothing changes. Nothing you have set changes, and no
-  reindex is needed.
+  had no new BTCB2 prices. It now reads NonKYC's market (USDT taken as a
+  dollar), with CoinCodex's price standing in while NonKYC can't be read.
+  Hours missing from the price history are filled in from NonKYC's hourly
+  prices; prices already recorded are kept.
 
 
   IF YOU ARE UPDATING FROM 3.3.2.2 OR EARLIER, the notes from 3.3.2.3 also apply:
