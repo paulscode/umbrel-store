@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-mempool-pruned
 category: bitcoin
 name: Mempool Pruned
-version: "3.3.2.5"
+version: "3.3.2.6"
 tagline: A block explorer that works with a pruned Bitcoin node
 description: >-
   Run your own mempool.space against a pruned node. The official Mempool app
@@ -86,6 +86,16 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  Fixes Mempool Pruned not opening. Since 3.3.1.9, the backend could not read
+  back the blocks it had just indexed from its database, so it kept starting
+  over and the page never loaded (the log repeats "Cannot get indexed block").
+  A library update had changed how this app's MariaDB version returns some
+  columns. Your database is fine and is kept; no reindex is needed.
+
+
+  IF YOU ARE UPDATING FROM 3.3.2.4 OR EARLIER, the notes from 3.3.2.5 also apply:
+
+
   BTCB2 prices come from NonKYC again.
 
 

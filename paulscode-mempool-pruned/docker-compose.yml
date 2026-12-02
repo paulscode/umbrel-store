@@ -7,7 +7,7 @@ services:
       APP_PORT: $APP_MEMPOOL_PRUNED_PORT
 
   web:
-    image: ghcr.io/paulscode/mempool-pruned-frontend:v3.3.2-pruned.4@sha256:cc0cbd64299c3364afc1e17d4211c72842d5554c66d0c380bce50a1a8ed14383
+    image: ghcr.io/paulscode/mempool-pruned-frontend:v3.3.2-pruned.5@sha256:7da9e121b3f8e752f508c03fd28ea8598c83058fd78fb09b55f2ff8aa0dfbc9a
     user: "1000:1000"
     init: true
     restart: on-failure
@@ -58,7 +58,7 @@ services:
         ipv4_address: $APP_MEMPOOL_PRUNED_IP
 
   api:
-    image: ghcr.io/paulscode/mempool-pruned-backend:v3.3.2-pruned.4@sha256:27bca653bd20b4ab0dffa282d1c7fffe13c76fb17090ca51b01920259dd92653
+    image: ghcr.io/paulscode/mempool-pruned-backend:v3.3.2-pruned.5@sha256:9a52d9b01ddb6e7896b489d489272c2fef9e02c1a23096d0a1098745b5290661
     user: "1000:1000"
     init: true
     restart: on-failure
