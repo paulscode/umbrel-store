@@ -25,10 +25,10 @@
 
 set -euo pipefail
 
-# App image version: the Bitcoin Knots SHA256 base (31.1) plus this image's own
-# revision. The node release inside is set by KNOTS_SHA256_VERSION in the fork's
+# App image version: the Bitcoin Knots SHA256 base (32.1) plus this image's own
+# revision (32.1.0 = 32.1, revision 0). The node release inside is set by KNOTS_SHA256_VERSION in the fork's
 # Dockerfile.
-VERSION="31.2.0"
+VERSION="32.1.0"
 IMAGE="paulscode/umbrel-bitcoin-knots-sha256:${VERSION}"
 PLATFORMS="linux/amd64,linux/arm64"
 
@@ -57,13 +57,15 @@ else
   echo "🔨 Building ${IMAGE} locally (amd64 only; use --push to publish multi-arch)"
 fi
 
-BUILDER=$(docker buildx ls | grep -E '^\S+.*docker-container.*' | head -1 | awk '{gsub(/\*$/,"",$1); print $1}' || true)
-if [[ -n "${BUILDER}" ]]; then
-  echo "📦 Using buildx builder: ${BUILDER}"
-  docker buildx use "${BUILDER}"
-fi
+# Our own buildx builder, passed per build (never `docker buildx use`, which would change the default builder
+# other projects rely on); created on first use.
+BUILDER="knots-sha256-umbrel"
+docker buildx inspect "${BUILDER}" >/dev/null 2>&1 \
+  || docker buildx create --name "${BUILDER}" --driver docker-container >/dev/null
+echo "📦 Using buildx builder: ${BUILDER}"
 
 docker buildx build \
+  --builder "${BUILDER}" \
   --platform "${PLATFORMS}" \
   --file "${SRC_DIR}/apps/backend/Dockerfile" \
   --tag "${IMAGE}" \

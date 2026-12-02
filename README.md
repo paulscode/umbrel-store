@@ -23,7 +23,7 @@ An [Umbrel](https://umbrel.com) community app store bringing together all of
 | [Knots (BLAKE2b) Companion](#knots-blake2b-companion) | A pruned Bitcoin Knots node following the BLAKE2b chain, alongside your existing node | none (self-contained) |
 | [Lightning Fork](#lightning-fork) | A Lightning Network node (LND fork) for the BLAKE2b chain, beside the official Lightning Node | Knots (BLAKE2b) Companion (or Bitcoin Knots 29.4.1+) |
 | [Datum (BLAKE2b) Companion](#datum-blake2b-companion) | Solo mine the BLAKE2b chain with a Sia-style ASIC you already own | Knots (BLAKE2b) Companion |
-| [Knots (SHA256)](#knots-sha256) | A full node running Bitcoin Knots SHA256: Knots' policy on Bitcoin Core 31.1, as your Bitcoin node | none (self-contained) |
+| [Knots (SHA256)](#knots-sha256) | A full node running Bitcoin Knots SHA256: Knots' policy on Bitcoin Core 32.1, as your Bitcoin node | none (self-contained) |
 | [Knots (SHA256) Companion](#knots-sha256-companion) | The same node, pruned, beside your existing one | none (self-contained) |
 | [Datum (SHA256) Companion](#datum-sha256-companion) | Solo or pooled mining against that node, with your own block templates | Knots (SHA256) Companion |
 | [Electrs Pruned](#electrs-pruned) | An Electrum server that indexes from a pruned node, beside the official Electrs | Bitcoin Node |
@@ -212,7 +212,7 @@ free account) or as a GitHub issue.
 
 Bitcoin nodes and a mining gateway for the SHA256 chain, the one your existing
 Bitcoin app already follows. Both nodes run **Bitcoin Knots SHA256**: Bitcoin
-Knots' relay and mining policy, maintained on top of Bitcoin Core 31.1. They
+Knots' relay and mining policy, maintained on top of Bitcoin Core 32.1. They
 accept exactly the blocks Bitcoin Core accepts; what differs is policy (what the
 node relays and what goes into its block templates follows Knots' stricter
 defaults). They never enforce BIP-110 (RDTS), which the official Bitcoin Knots

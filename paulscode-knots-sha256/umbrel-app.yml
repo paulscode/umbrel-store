@@ -4,7 +4,7 @@ implements:
   - bitcoin
 category: bitcoin
 name: Knots (SHA256) Companion
-version: "31.2.0"
+version: "32.1.0"
 tagline: A pruned Bitcoin Knots node for the SHA256 chain, to run beside your main one
 description: >-
   A Bitcoin Knots node on the SHA256 chain: the same chain your Bitcoin or
@@ -67,15 +67,16 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  Bitcoin Knots SHA256 31.2 (31.2.knots-sha256.20261031), built on Bitcoin Core
-  31.2. New spam filters, on by default: data hidden in pushes that are dropped
-  right away (bare envelopes), fake public keys that carry data, and data in
-  script branches that can never run. Counterparty transactions are now rejected
-  along with other token transactions under "Reject tokens transactions". The
-  data carrier cost now also lowers a transaction's priority in block templates
-  and raises it for eviction, not only at admission to the mempool. Your
+  Bitcoin Knots SHA256 32.1 (32.1.knots-sha256.20261113), built on Bitcoin Core
+  32.1. It replaces the 31.x line. The data carrier cost default is now 2: each
+  byte of data counts as at least 2 virtual bytes. A 1 saved by an earlier
+  version is raised to 2 once, on this update; set it again in Advanced
+  Settings if you want 1, and it stays. New spam filters, on by default: output
+  hashes and keys that are all printable text, witness items a script drops
+  without using them, and multisig keys that no signature proves now count as
+  data, and payments to future witness versions are no longer relayed. Your
   settings and chain carry over. Release notes:
-  https://github.com/paulscode/knots-sha256/releases/tag/v31.2.knots-sha256.20261031
+  https://github.com/paulscode/knots-sha256/releases/tag/v32.1.knots-sha256.20261113
 
 submitter: Paul Lamb
 submission: https://github.com/paulscode/umbrel-store
