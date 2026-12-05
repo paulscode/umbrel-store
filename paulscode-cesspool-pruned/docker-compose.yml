@@ -16,7 +16,7 @@ services:
   # carries for a plain `docker run`: two of them would only log a warning.
 
   web:
-    image: ghcr.io/paulscode/cesspool-pruned:v0.1.0-pruned.1@sha256:b46ecff244ef0b565e5e641ef3d3f672aaad7436057db8a96c0bd447b43c15e2
+    image: ghcr.io/paulscode/cesspool-pruned:v0.2.0-pruned.1@sha256:bd06a66e8bb43d8f3a8eed1480db99fee4802a3af0b30c9680acbc110b9ed618
     user: "1000:1000"
     init: true
     restart: on-failure
@@ -42,7 +42,7 @@ services:
 
   updater:
     # The same image as `web`, and the same digest once it is pinned.
-    image: ghcr.io/paulscode/cesspool-pruned:v0.1.0-pruned.1@sha256:b46ecff244ef0b565e5e641ef3d3f672aaad7436057db8a96c0bd447b43c15e2
+    image: ghcr.io/paulscode/cesspool-pruned:v0.2.0-pruned.1@sha256:bd06a66e8bb43d8f3a8eed1480db99fee4802a3af0b30c9680acbc110b9ed618
     user: "1000:1000"
     init: true
     restart: on-failure

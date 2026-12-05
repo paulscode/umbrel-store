@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-cesspool-pruned
 category: bitcoin
 name: Cesspool Pruned
-version: "0.1.0.0"
+version: "0.2.0.0"
 tagline: Grades every block for spam, and works with a pruned node
 description: >-
   Your own cesspool.lol: every block your node sees, and every transaction in
@@ -126,19 +126,20 @@ backupIgnore:
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  First release: cesspool.lol's block grading for your own node, pruned or
-  archival, on the SHA256 or the BLAKE2b chain, with Electrs Pruned (or
-  Fulcrum Pruned) as the way to the node.
+  Grades on Plumb 17 and Bitcoin Knots 29.5.1, as cesspool.lol does. Plumb
+  17 counts more kinds of data than Plumb 10: witness items no verified
+  signature check used, unproven keys across a transaction's inputs, and
+  runs of small outputs. So some transactions that graded clean or gray
+  water now grade sewage. Every block already stored is graded again after
+  the update, newest first, between new blocks; the pages change as it goes.
 
 
-  It grades back to the oldest block your node still has, and keeps to 50 GB
-  of disk for each chain. Rebuilding blocks a pruned node has already
-  discarded is off unless you turn it on: it is slow and uses download
-  traffic. Both settings are on the About page, under Settings.
+  Also new from cesspool.lol: a Monthly page charting the sewage share month
+  by month with Knots and Plumb releases marked, and jars drawn to the
+  block's true weight.
 
 
-  The Lightning page reads Lightning Fork on the BLAKE2b chain and the
-  official Lightning Node app on the SHA256 chain. Restart this app after
-  installing one and creating its wallet.
+  Nothing you have set changes.
+
 submitter: Paul Lamb
 submission: https://github.com/paulscode/umbrel-store
