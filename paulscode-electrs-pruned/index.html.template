@@ -97,6 +97,9 @@
    since Tor already encrypts the connection end to end. Your wallet has to be set to
    use Tor: in Sparrow, Preferences, then Server, then "Use Proxy" at
    <code>localhost:9050</code> with Tor running, or Sparrow's built-in Tor.</p>
+<p>Keep this address to your own wallets. Anyone who has it can query this server, and
+   a query reaching far back into pruned history makes your node fetch old blocks from
+   the network and slows the server for everyone else until it finishes.</p>
 
 <h2>Connect another Umbrel app</h2>
 <p>Declare a dependency on this app and read the endpoint it exports:</p>

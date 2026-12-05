@@ -111,8 +111,8 @@ services:
         set -eu
         if [ ! -s /tls/key.pem ] || [ ! -s /tls/cert.pem ]; then
           umask 077
-          openssl req -x509 -newkey rsa:2048 -nodes -days 36500 -subj "/CN=electrs-pruned" \
-            -keyout /tls/key.pem.tmp -out /tls/cert.pem.tmp 2>/dev/null
+          openssl req -quiet -x509 -newkey rsa:2048 -nodes -days 36500 -subj "/CN=electrs-pruned" \
+            -keyout /tls/key.pem.tmp -out /tls/cert.pem.tmp
           mv /tls/key.pem.tmp /tls/key.pem
           mv /tls/cert.pem.tmp /tls/cert.pem
           umask 022
@@ -170,6 +170,11 @@ services:
   # Plaintext behind the onion, which is the usual form: Tor already encrypts and authenticates
   # the connection end to end.
   #
+  # Anyone holding the address can query the server, as with the official app, but here a query
+  # reaching deep into pruned history makes the node fetch blocks from peers and holds up every
+  # other client while it does. The address is shown only behind the Umbrel login, and the page
+  # says to share it only with your own wallets.
+  #
   # Tor writes the address into its own data directory, which holds every app's hidden service
   # keys, so the page cannot be given that. This copies just the address into `public` once tor
   # has made it, so the page shows it on a first install too, without the restart the exported
@@ -201,7 +206,7 @@ services:
             sleep 10
           done
         ) &
-        exec tor
+        exec tor -f /etc/tor/torrc
     networks:
       default:
         ipv4_address: $APP_ELECTRS_PRUNED_TOR_IP

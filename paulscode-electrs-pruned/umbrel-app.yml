@@ -78,7 +78,9 @@ description: >-
     keeps 50001, so both can be installed and both can be connected to at once.
 
   - Wallets anywhere: connect over Tor to the onion address shown on the app's
-    page, port 50001.
+    page, port 50001. Keep that address to your own wallets: a query reaching
+    far back into pruned history makes your node fetch old blocks, and slows the
+    server for everyone until it finishes.
 developer: Paul Lamb
 website: https://github.com/paulscode/electrs-pruned
 dependencies:
