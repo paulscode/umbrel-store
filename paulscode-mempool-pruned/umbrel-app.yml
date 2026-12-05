@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-mempool-pruned
 category: bitcoin
 name: Mempool Pruned
-version: "3.3.2.6"
+version: "3.3.2.7"
 tagline: A block explorer that works with a pruned Bitcoin node
 description: >-
   Run your own mempool.space against a pruned node. The official Mempool app
@@ -86,6 +86,35 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  If this app and Electrs Pruned are set to different Bitcoin nodes, it now
+  says so when it starts, instead of never loading a block. This app reads its
+  node through Electrs Pruned, so the two must use the same one. If they
+  differ, change either app's Bitcoin node so they match, then restart this
+  app.
+
+
+  On a pruned Knots (BLAKE2b) node, indexing past blocks no longer stops at
+  the first pruned block after the chain split. Those blocks have a longer
+  header, which the block reader did not expect. Reported by dskudi.
+
+
+  The difficulty adjustment and its timing are now read from block headers,
+  which your node keeps for every block, rather than from whole blocks. On a
+  pruned node that saves fetching two old blocks from peers at every start and
+  one more with every new block. Suggested by dskudi.
+
+
+  The tool that fills in a PSBT's parent transactions now refuses malformed
+  input and PSBTs with more than 100 inputs, from upstream Mempool.
+
+
+  Backend libraries updated: express 4.22.3, bitcoinjs-lib 6.1.10, ws 8.23.1.
+  Nothing you have set changes, and no reindex is needed.
+
+
+  IF YOU ARE UPDATING FROM 3.3.2.5 OR EARLIER, the notes from 3.3.2.6 also apply:
+
+
   Fixes Mempool Pruned not opening. Since 3.3.1.9, the backend could not read
   back the blocks it had just indexed from its database, so it kept starting
   over and the page never loaded (the log repeats "Cannot get indexed block").
