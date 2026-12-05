@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-lightning-fork
 category: bitcoin
 name: Lightning Fork
-version: "0.21.8-beta-blake2b.24.4"
+version: "0.21.8-beta-blake2b.24.5"
 tagline: A Lightning Network node for the Bitcoin BLAKE2b chain
 description: >-
   Lightning Fork is LND with the changes needed to follow the Bitcoin BLAKE2b
@@ -83,6 +83,24 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
+  - Resize Channels: a resize now raises how much a channel can have in
+  flight at once. That limit is set at opening from the channel's size (99%
+  of it), and a resize never changed it, so a channel opened at 1,000,000
+  sat and resized to 2,000,000 still refused more than 990,000 sat in
+  flight, however large the balance. It now rises with the new size after
+  the next reconnection once the resize counts, and never goes down. This
+  node accepts the higher amount from its peer from then on, and sends it
+  only to a peer running this release or later (an earlier one still holds
+  it to the opening limit). Its own payments use the new limit from the
+  reconnection after that, and the channel's max HTLC, as shown to the
+  network, rises with it unless you set your own. Resizes made while both
+  nodes ran 0.21.8-beta-blake2b.24.4 count too, with no new resize needed
+  (from Kilombino).
+
+
+  From 0.21.8-beta-blake2b.24.4, if you are updating from an earlier
+  version:
+
   - The bridge reads NonKYC's market again. NonKYC renamed the coin from
   BTCB2 to XBT on 2026-12-01, and since then a bridge following the market
   has quoted nothing, because the old name no longer answers. It now reads
@@ -104,8 +122,8 @@ releaseNotes: >-
 
   - Resize Channels: with each resize, Lightning Fork now tells the peer the
   most it lets the peer have in flight on the resized channel, and records
-  the peer's own value (from Kilombino). Nothing uses these values yet; a
-  later release will apply them.
+  the peer's own value (from Kilombino). 0.21.8-beta-blake2b.24.5 applies
+  them.
 
 
   From 0.21.8-beta-blake2b.24.2.1, if you are updating from an earlier

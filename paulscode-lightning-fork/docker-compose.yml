@@ -237,7 +237,7 @@ services:
   # and a wallet on the LAN agree.
   lnd:
     hostname: "${DEVICE_DOMAIN_NAME}" # Needed so LND can generate a valid cert
-    image: paulscode/lightning-fork:0.21.8-beta-blake2b.24.4@sha256:b5ffccc0ae75650ab257644f68e472be5fb08c144c49d421964d8eaeb1088490
+    image: paulscode/lightning-fork:0.21.8-beta-blake2b.24.5@sha256:65115b8a1052ef156dbcd8004828f292a5dd7ff6b20e64894d62b9c51b02f015
     command: "${APP_LIGHTNING_FORK_COMMAND}"
     user: 1000:1000
     restart: unless-stopped
