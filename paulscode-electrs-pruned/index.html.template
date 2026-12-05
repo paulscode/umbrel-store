@@ -43,19 +43,19 @@
 </div>
 
 <h2>Connect a wallet on your network</h2>
-<p>Point any Electrum-compatible wallet at your Umbrel, on port <code>50201</code>,
-   using plaintext TCP rather than SSL.</p>
+<p>Point any Electrum-compatible wallet at your Umbrel. Port <code>50201</code> is
+   plaintext TCP; port <code>50202</code> is the same server over SSL.</p>
 
 <div class="copyrow">
   <pre id="conn">&lt;your-umbrel-address&gt;:50201:t</pre>
-  <button id="copybtn" class="copybtn" type="button" title="Copy" aria-label="Copy connection string">
+  <button class="copybtn" type="button" data-copy="conn" title="Copy" aria-label="Copy plaintext connection string">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
       <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
     </svg>
   </button>
-  <span id="copyfeedback" class="feedback">Copied</span>
+  <span class="feedback">Copied</span>
 </div>
 <p id="connnote" class="note" style="display:none">
   Substitute the address you use to reach this Umbrel.
@@ -63,6 +63,40 @@
 
 <p>In Sparrow that is Preferences, then Server, then Private Electrum, with
    "Use SSL" off. In Electrum it is the <code>host:50201:t</code> form above.</p>
+
+<h2>Over SSL</h2>
+<div class="copyrow">
+  <pre id="connssl">&lt;your-umbrel-address&gt;:50202:s</pre>
+  <button class="copybtn" type="button" data-copy="connssl" title="Copy" aria-label="Copy SSL connection string">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+    </svg>
+  </button>
+  <span class="feedback">Copied</span>
+</div>
+<p>In Sparrow, turn "Use SSL" on and use port <code>50202</code>. The certificate is
+   made by this app on its first start and kept, so your wallet asks you to trust it
+   once. Check that the fingerprint it shows matches this one:</p>
+<pre id="tlsfp">Reading the certificate</pre>
+
+<h2>Over Tor</h2>
+<div class="copyrow">
+  <pre id="conntor">Waiting for Tor to publish the address</pre>
+  <button class="copybtn" type="button" data-copy="conntor" title="Copy" aria-label="Copy Tor connection string">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+    </svg>
+  </button>
+  <span class="feedback">Copied</span>
+</div>
+<p>Reachable from anywhere, with no port forwarding. Use plaintext TCP ("Use SSL" off),
+   since Tor already encrypts the connection end to end. Your wallet has to be set to
+   use Tor: in Sparrow, Preferences, then Server, then "Use Proxy" at
+   <code>localhost:9050</code> with Tor running, or Sparrow's built-in Tor.</p>
 
 <h2>Connect another Umbrel app</h2>
 <p>Declare a dependency on this app and read the endpoint it exports:</p>
@@ -80,9 +114,10 @@ APP_ELECTRS_PRUNED_SERVER_PORT</pre>
 <script>
 (function () {
   var connEl = document.getElementById('conn');
+  var connSslEl = document.getElementById('connssl');
+  var connTorEl = document.getElementById('conntor');
+  var tlsFpEl = document.getElementById('tlsfp');
   var noteEl = document.getElementById('connnote');
-  var btnEl = document.getElementById('copybtn');
-  var feedbackEl = document.getElementById('copyfeedback');
 
   // The browser reached this page through the Umbrel it is asking about, so its
   // own address is the one a wallet needs. Whatever form that took is the right
@@ -98,6 +133,7 @@ APP_ELECTRS_PRUNED_SERVER_PORT</pre>
   var host = String(location.hostname || '');
   if (host) {
     connEl.textContent = host + ':50201:t';
+    connSslEl.textContent = host + ':50202:s';
   } else {
     noteEl.style.display = 'block';
   }
@@ -109,7 +145,7 @@ APP_ELECTRS_PRUNED_SERVER_PORT</pre>
   //      does work over http
   //   3. select the string so one Ctrl-C finishes the job, and say so
   // Same ladder as HashGG uses, for the same reason.
-  function flash(msg) {
+  function flash(feedbackEl, msg) {
     var original = feedbackEl.textContent;
     if (msg) feedbackEl.textContent = msg;
     feedbackEl.style.display = 'inline-block';
@@ -135,30 +171,58 @@ APP_ELECTRS_PRUNED_SERVER_PORT</pre>
     }
   }
 
-  function selectSource() {
+  function selectSource(el) {
     var range = document.createRange();
-    range.selectNodeContents(connEl);
+    range.selectNodeContents(el);
     var sel = window.getSelection();
     sel.removeAllRanges();
     sel.addRange(range);
   }
 
-  btnEl.addEventListener('click', function () {
-    var text = connEl.textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        flash();
-      }).catch(function () {
-        if (tryExec(text)) flash();
-        else { selectSource(); flash('Select & Ctrl-C'); }
-      });
-    } else if (tryExec(text)) {
-      flash();
-    } else {
-      selectSource();
-      flash('Select & Ctrl-C');
-    }
+  Array.prototype.forEach.call(document.querySelectorAll('.copybtn'), function (btnEl) {
+    var sourceEl = document.getElementById(btnEl.getAttribute('data-copy'));
+    var feedbackEl = btnEl.parentNode.querySelector('.feedback');
+    btnEl.addEventListener('click', function () {
+      var text = sourceEl.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          flash(feedbackEl);
+        }).catch(function () {
+          if (tryExec(text)) flash(feedbackEl);
+          else { selectSource(sourceEl); flash(feedbackEl, 'Select & Ctrl-C'); }
+        });
+      } else if (tryExec(text)) {
+        flash(feedbackEl);
+      } else {
+        selectSource(sourceEl);
+        flash(feedbackEl, 'Select & Ctrl-C');
+      }
+    });
   });
+
+  // The onion address and the certificate fingerprint are files this app writes once its
+  // containers have started (docker-compose.yml): the fingerprint before the page is up, the
+  // address once tor has made it, which on a first install is a little later. So the address is
+  // asked for again until it arrives. Plain text, read with textContent, never as markup.
+  function fetchText(path, done) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', path + '?t=' + Date.now());
+    xhr.onload = function () {
+      var text = xhr.status === 200 ? xhr.responseText.trim() : '';
+      done(text);
+    };
+    xhr.onerror = function () { done(''); };
+    xhr.send();
+  }
+  fetchText('public/tls-fingerprint', function (fp) {
+    tlsFpEl.textContent = fp || 'Not made yet. Restart the app if this persists.';
+  });
+  (function askTor() {
+    fetchText('public/onion', function (onion) {
+      if (onion.length === 62 && /^[a-z2-7]{56}\.onion/.test(onion)) connTorEl.textContent = onion + ':50001:t';
+      else setTimeout(askTor, 10000);
+    });
+  })();
 })();
 </script>
 

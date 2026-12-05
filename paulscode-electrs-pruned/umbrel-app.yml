@@ -74,8 +74,11 @@ description: >-
     and APP_ELECTRS_PRUNED_SERVER_PORT (internal Electrum port 50001).
 
   - Wallets on your LAN: point an Electrum-compatible wallet at your Umbrel's
-    address on port 50201. The official Electrs app keeps 50001, so both can be
-    installed and both can be connected to at once.
+    address on port 50201, or on port 50202 over SSL. The official Electrs app
+    keeps 50001, so both can be installed and both can be connected to at once.
+
+  - Wallets anywhere: connect over Tor to the onion address shown on the app's
+    page, port 50001.
 developer: Paul Lamb
 website: https://github.com/paulscode/electrs-pruned
 dependencies:

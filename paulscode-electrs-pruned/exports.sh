@@ -12,10 +12,20 @@
 export APP_ELECTRS_PRUNED_WEB_IP="10.21.22.70"
 export APP_ELECTRS_PRUNED_SERVER_IP="10.21.21.70"
 export APP_ELECTRS_PRUNED_PROXY_IP="10.21.21.71"
+# The TLS port and the Tor hidden service (umbrel-store#1). .73 and .79 were free in this store
+# and among the official apps when they were added.
+export APP_ELECTRS_PRUNED_TOR_IP="10.21.21.73"
+export APP_ELECTRS_PRUNED_TLS_IP="10.21.21.79"
 
 # Electrum protocol port (plaintext TCP) served on the internal network.
 # Dependent apps should connect to ${SERVER_IP}:${SERVER_PORT}.
 export APP_ELECTRS_PRUNED_SERVER_PORT="50001"
+
+# The Electrum hidden service's address, for any app that wants to show it. `2>/dev/null || echo`
+# because the file does not exist until tor has run once, and this file runs under strict mode.
+# The connect page does not use this: it reads the address tor copies out (docker-compose.yml).
+electrs_pruned_onion_file="${EXPORTS_TOR_DATA_DIR:-/nonexistent}/app-paulscode-electrs-pruned-rpc/hostname"
+export APP_ELECTRS_PRUNED_RPC_HIDDEN_SERVICE="$(cat "${electrs_pruned_onion_file}" 2>/dev/null || echo "notyetset.onion")"
 
 # The block-fetching proxy's RPC port. Exported because it is a working
 # bitcoind-compatible RPC endpoint for a pruned node: it answers getblock for

@@ -1,0 +1,4 @@
+# Electrs Pruned Electrum Hidden Service (umbrel-store#1). The directory name is written out rather
+# than built from the app id because the tor container copies the address out of it by that name.
+HiddenServiceDir /data/app-paulscode-electrs-pruned-rpc
+HiddenServicePort $APP_ELECTRS_PRUNED_SERVER_PORT $APP_ELECTRS_PRUNED_SERVER_IP:$APP_ELECTRS_PRUNED_SERVER_PORT

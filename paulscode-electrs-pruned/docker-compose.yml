@@ -30,6 +30,13 @@ services:
       # that way. Needed because the indexing percentage is measured against the
       # node's own height, which means asking the node.
       - ${APP_BITCOIN_DATA_DIR}:/bitcoin:ro
+      # The onion address and the TLS certificate's fingerprint, for the page to show. Served as
+      # /public/onion and /public/tls-fingerprint. Only these two files: the certificate's key
+      # lives in a separate directory this container never sees.
+      - ${APP_DATA_DIR}/public:/usr/share/nginx/html/public:ro
+    depends_on:
+      init:
+        condition: service_completed_successfully
     environment:
       NODE_RPC: http://${APP_BITCOIN_NODE_IP}:${APP_BITCOIN_RPC_PORT}/
       # Empty when the node authenticates by cookie, which is the signal to probe
@@ -80,6 +87,124 @@ services:
     networks:
       default:
         ipv4_address: $APP_ELECTRS_PRUNED_WEB_IP
+
+  # One-shot, before anything that reads its output: makes the TLS certificate the first time
+  # and prepares the directory the page reads from (umbrel-store#1).
+  #
+  # The certificate is self-signed and kept for the life of the install, because wallets pin it
+  # on first connection and a new one each start would look like an interception. RSA 2048 and a
+  # hundred years, for the oldest wallet TLS stacks and so it never expires under someone. Its
+  # SHA-256 fingerprint goes on the page, which is how a user checks what their wallet shows.
+  #
+  # The electrs image because it carries openssl and is already pulled. `public` is handed to
+  # the tor container's user, which writes the onion address there.
+  init:
+    image: paulscode/electrs-pruned:0.11.1.20@sha256:2efbe169b194e002a418abc2b0153a69fdd52ec3d3e894e0a579fee9d157e130
+    restart: "no"
+    user: "0:0"
+    volumes:
+      - ${APP_DATA_DIR}/tls:/tls
+      - ${APP_DATA_DIR}/public:/public
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -eu
+        if [ ! -s /tls/key.pem ] || [ ! -s /tls/cert.pem ]; then
+          umask 077
+          openssl req -x509 -newkey rsa:2048 -nodes -days 36500 -subj "/CN=electrs-pruned" \
+            -keyout /tls/key.pem.tmp -out /tls/cert.pem.tmp 2>/dev/null
+          mv /tls/key.pem.tmp /tls/key.pem
+          mv /tls/cert.pem.tmp /tls/cert.pem
+          umask 022
+        fi
+        chmod 700 /tls
+        openssl x509 -in /tls/cert.pem -noout -fingerprint -sha256 | sed 's/^[^=]*=//' > /public/tls-fingerprint
+        chown 1000:1000 /public
+        chmod 755 /public
+        chmod 644 /public/tls-fingerprint
+
+  # TLS in front of electrs, which speaks only plaintext. Published on 50202, beside the
+  # plaintext 50201. nginx's stream module, from the same image as the page, terminates TLS
+  # and passes the bytes through unchanged.
+  #
+  # proxy_timeout is how long a connection may sit with nothing in either direction. A wallet
+  # holding subscriptions can be quiet for long stretches, and nginx's default of ten minutes
+  # would drop it, so this is a day.
+  tls:
+    image: nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+    restart: on-failure
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      server:
+        condition: service_started
+    volumes:
+      - ${APP_DATA_DIR}/tls:/tls:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat > /tmp/nginx.conf <<'CONF'
+        worker_processes 1;
+        pid /tmp/nginx.pid;
+        error_log /dev/stderr warn;
+        events {}
+        stream {
+          server {
+            listen 50002 ssl;
+            ssl_certificate /tls/cert.pem;
+            ssl_certificate_key /tls/key.pem;
+            ssl_protocols TLSv1.2 TLSv1.3;
+            proxy_pass ${APP_ELECTRS_PRUNED_SERVER_IP}:${APP_ELECTRS_PRUNED_SERVER_PORT};
+            proxy_timeout 24h;
+          }
+        }
+        CONF
+        exec nginx -c /tmp/nginx.conf -g 'daemon off;'
+    ports:
+      - "50202:50002"
+    networks:
+      default:
+        ipv4_address: $APP_ELECTRS_PRUNED_TLS_IP
+
+  # A Tor hidden service for the Electrum port, as the official Electrs app has (umbrel-store#1).
+  # Plaintext behind the onion, which is the usual form: Tor already encrypts and authenticates
+  # the connection end to end.
+  #
+  # Tor writes the address into its own data directory, which holds every app's hidden service
+  # keys, so the page cannot be given that. This copies just the address into `public` once tor
+  # has made it, so the page shows it on a first install too, without the restart the exported
+  # variable would need.
+  tor:
+    image: ghcr.io/getumbrel/tor:0.4.9.14@sha256:7663d18fe37b3edd97c859aa36bb5eeaa328d86c57729db0433dff430e8abd8d
+    user: "1000:1000"
+    restart: on-failure
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    volumes:
+      - ${APP_DATA_DIR}/torrc:/etc/tor/torrc:ro
+      - ${TOR_DATA_DIR}:/data
+      - ${APP_DATA_DIR}/public:/public
+    environment:
+      HOME: "/tmp"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        (
+          while true; do
+            if [ -s /data/app-paulscode-electrs-pruned-rpc/hostname ] \
+               && ! cmp -s /data/app-paulscode-electrs-pruned-rpc/hostname /public/onion; then
+              # Written, not copied: tor keeps the original 0600, and the page's nginx must read it.
+              cat /data/app-paulscode-electrs-pruned-rpc/hostname > /public/onion.tmp \
+                && chmod 644 /public/onion.tmp && mv /public/onion.tmp /public/onion
+            fi
+            sleep 10
+          done
+        ) &
+        exec tor
+    networks:
+      default:
+        ipv4_address: $APP_ELECTRS_PRUNED_TOR_IP
 
   # btc-rpc-proxy sits between electrs and the Bitcoin Node, and is the whole
   # reason this app can index a pruned node. electrs asks for blocks below the
