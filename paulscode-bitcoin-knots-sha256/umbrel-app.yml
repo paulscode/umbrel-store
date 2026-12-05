@@ -4,7 +4,7 @@ implements:
   - bitcoin
 category: bitcoin
 name: Knots (SHA256)
-version: "32.1.0"
+version: "32.1.1"
 tagline: Run your own node on Bitcoin Knots SHA256, Knots' policy on Bitcoin Core 32.1
 description: >-
   A full Bitcoin node running Bitcoin Knots SHA256: Bitcoin Knots' relay and
@@ -63,16 +63,16 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  Bitcoin Knots SHA256 32.1 (32.1.knots-sha256.20261113), built on Bitcoin Core
-  32.1. It replaces the 31.x line. The data carrier cost default is now 2: each
-  byte of data counts as at least 2 virtual bytes. A 1 saved by an earlier
-  version is raised to 2 once, on this update; set it again in Advanced
-  Settings if you want 1, and it stays. New spam filters, on by default: output
-  hashes and keys that are all printable text, witness items a script drops
-  without using them, and multisig keys that no signature proves now count as
-  data, and payments to future witness versions are no longer relayed. Your
-  settings and chain carry over. Release notes:
-  https://github.com/paulscode/knots-sha256/releases/tag/v32.1.knots-sha256.20261113
+  Bitcoin Knots SHA256 32.1 (32.1.knots-sha256.20261130), built on Bitcoin Core
+  32.1. It brings in Bitcoin Knots 29.5.1's policy and fixes: a public key in a
+  spent witness script now counts as a real key only if a signature was
+  actually checked against it, otherwise it is charged as data, and
+  transactions submitted together as a package can no longer create or spend
+  the same script twice between them. Max script size now accepts only values
+  Bitcoin can start with; a saved value outside that range is changed on update
+  to the value earlier versions actually used, so the node keeps starting and
+  behaves as before. Your settings and chain carry over. Release notes:
+  https://github.com/paulscode/knots-sha256/releases/tag/v32.1.knots-sha256.20261130
 
 submitter: Paul Lamb
 submission: https://github.com/paulscode/umbrel-store
