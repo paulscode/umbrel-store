@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-electrs-pruned
 category: bitcoin
 name: Electrs Pruned
-version: "0.11.1.20"
+version: "0.11.1.21"
 tagline: A second Electrum server, for your pruned node
 description: >-
   Runs alongside the official Electrs app rather than replacing it. The intended
@@ -97,6 +97,25 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  Reachable over Tor and over SSL. The app's page now shows an onion address for
+  connecting a wallet from anywhere, and port 50202 serves the same Electrum
+  server over SSL beside the plaintext 50201, with the certificate's fingerprint
+  on the page to check against what your wallet shows. Keep the onion address to
+  your own wallets.
+
+
+  Survives the node pruning blocks while Electrs is reading them, which on a
+  small prune target could stall indexing for good or stop it with "got
+  unexpected block". A wallet that disconnects in the middle of a slow lookup no
+  longer holds up every other wallet and the indexer, and stopping the app no
+  longer waits for one. An archival pruned-block helper is now used for the
+  blocks it has even when its chain ends below this node's prune height.
+  Nothing is reindexed.
+
+
+  FROM 0.11.1.20:
+
+
   Shows unconfirmed transactions again when the Bitcoin node is Bitcoin Core 32.
   Core 32 no longer reports one field of its mempool entries that Electrs
   required, so Electrs dropped every entry and wallets saw an empty mempool: no

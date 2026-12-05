@@ -99,7 +99,7 @@ services:
   # The electrs image because it carries openssl and is already pulled. `public` is handed to
   # the tor container's user, which writes the onion address there.
   init:
-    image: paulscode/electrs-pruned:0.11.1.20@sha256:2efbe169b194e002a418abc2b0153a69fdd52ec3d3e894e0a579fee9d157e130
+    image: paulscode/electrs-pruned:0.11.1.21@sha256:a42dea5fb25a63b7bd26bc28ed0c3de37943d0a13a833dae34d5ff2e4e2ab412
     restart: "no"
     user: "0:0"
     volumes:
@@ -398,7 +398,7 @@ services:
   # daemon_p2p_addr points at the node directly, because that path only carries
   # blocks the node still has and gains nothing from the detour.
   server:
-    image: paulscode/electrs-pruned:0.11.1.20@sha256:2efbe169b194e002a418abc2b0153a69fdd52ec3d3e894e0a579fee9d157e130
+    image: paulscode/electrs-pruned:0.11.1.21@sha256:a42dea5fb25a63b7bd26bc28ed0c3de37943d0a13a833dae34d5ff2e4e2ab412
     restart: always
     stop_grace_period: 5m
     depends_on:
