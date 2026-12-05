@@ -82,6 +82,16 @@ services:
     command:
       - |
         set -eu
+        # This explorer and Electrs Pruned must use the same Bitcoin node: Core
+        # RPC goes through Electrs Pruned's proxy, which accepts only its own
+        # node's credentials, so a mismatch is a 401 on every call. See
+        # exports.sh.
+        if [ "$${MEMPOOL_PRUNED_NODE:-}" != "$${MEMPOOL_PRUNED_ELECTRS_NODE:-}" ]; then
+          echo "api: this app uses the Bitcoin node '$${MEMPOOL_PRUNED_NODE:-}', but Electrs Pruned uses '$${MEMPOOL_PRUNED_ELECTRS_NODE:-}'." >&2
+          echo "api: Mempool Pruned reads its node through Electrs Pruned, so the two must use the same one." >&2
+          echo "api: Change either app's Bitcoin node so they match, then restart Mempool Pruned." >&2
+          exit 1
+        fi
         if [ -z "$${CORE_RPC_USERNAME:-}" ]; then
           COOKIE=""
           for sub in regtest testnet4 testnet signet ""; do
@@ -239,6 +249,8 @@ services:
       # Empty when the chosen node authenticates with the cookie it writes itself
       # rather than with rpcauth, which is what the BLAKE2b companion does. The
       # command below detects that and switches to cookie auth; see there.
+      MEMPOOL_PRUNED_NODE: $APP_MEMPOOL_PRUNED_NODE
+      MEMPOOL_PRUNED_ELECTRS_NODE: $APP_MEMPOOL_PRUNED_ELECTRS_NODE
       CORE_RPC_USERNAME: $APP_BITCOIN_RPC_USER
       CORE_RPC_PASSWORD: $APP_BITCOIN_RPC_PASS
 

@@ -61,4 +61,26 @@ else
 fi
 export APP_MEMPOOL_PRUNED_OFFICIAL_LND_REST_URL="https://10.21.21.9:8080"
 
+# Which Bitcoin node this explorer and Electrs Pruned each use.
+#
+# This explorer sends its Core RPC calls to Electrs Pruned's built-in proxy, not
+# to its own node, and authenticates with its own node's credentials. The proxy
+# accepts only the credentials of the node Electrs Pruned uses, so if the two
+# apps are pointed at different nodes every call gets a 401 and the explorer
+# never loads a block. The api container compares the two and stops with a
+# message that names both (see docker-compose.yml).
+#
+# umbreld keeps each app's choice in its own settings.yml, under
+# `dependencies: bitcoin:`; without one the app uses the official Bitcoin Node
+# (`bitcoin`). Read with sed rather than yq, and every step `|| true`: a failing
+# command here would stop this app and everything that depends on it.
+mempool_pruned_node_of() {
+  local id
+  id="$(sed -n 's/^[[:space:]]*bitcoin:[[:space:]]*//p' "${mempool_pruned_apps_dir}/$1/settings.yml" 2>/dev/null | head -n 1 | tr -d "\"' \r" || true)"
+  echo "${id:-bitcoin}"
+}
+export APP_MEMPOOL_PRUNED_NODE="$(mempool_pruned_node_of paulscode-mempool-pruned || true)"
+export APP_MEMPOOL_PRUNED_ELECTRS_NODE="$(mempool_pruned_node_of paulscode-electrs-pruned || true)"
+unset -f mempool_pruned_node_of
+
 unset mempool_pruned_apps_dir mempool_pruned_no_lightning mempool_pruned_lnd_dir
