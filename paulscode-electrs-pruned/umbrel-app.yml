@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-electrs-pruned
 category: bitcoin
 name: Electrs Pruned
-version: "0.11.1.19"
+version: "0.11.1.20"
 tagline: A second Electrum server, for your pruned node
 description: >-
   Runs alongside the official Electrs app rather than replacing it. The intended
@@ -92,6 +92,17 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  Shows unconfirmed transactions again when the Bitcoin node is Bitcoin Core 32.
+  Core 32 no longer reports one field of its mempool entries that Electrs
+  required, so Electrs dropped every entry and wallets saw an empty mempool: no
+  unconfirmed payments and no fee estimates from it. Electrs now reads only the
+  fields it uses. Bitcoin Knots nodes were not affected, and nothing is
+  reindexed.
+
+
+  FROM 0.11.1.19:
+
+
   The proxy inside this app is now v0.8.4-blake2b.1, built on btc-rpc-proxy
   0.8.4. It refuses a block fetched from a peer that repeats a transaction,
   which could otherwise carry a forged transaction list under a valid block

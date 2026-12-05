@@ -23,7 +23,7 @@
 
 set -euo pipefail
 
-VERSION="0.11.7"
+VERSION="0.11.1.20"
 IMAGE="paulscode/electrs-pruned:${VERSION}"
 PLATFORMS="linux/amd64,linux/arm64"
 
