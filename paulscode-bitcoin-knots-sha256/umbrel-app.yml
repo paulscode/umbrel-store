@@ -63,11 +63,10 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  A cluster size limit that the update to 32.1.3 set automatically (from a
-  limitclustersize below 0 in the Custom bitcoin.conf overrides) now follows
-  Max mempool size and Blocks only, so changing either can no longer stop
-  Bitcoin from starting. Such a line is marked "# automatic: ..."; a limit you
-  set yourself is left as it is.
+  A limitclustersize below 0 in the Custom bitcoin.conf overrides now becomes
+  an automatic limit, marked "# automatic: ...", that follows Max mempool size
+  and Blocks only, so changing either can no longer stop Bitcoin from starting.
+  A limit you set yourself is left as it is.
 
 
   From 32.1.3:
