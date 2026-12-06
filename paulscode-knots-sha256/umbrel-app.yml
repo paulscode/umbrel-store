@@ -4,7 +4,7 @@ implements:
   - bitcoin
 category: bitcoin
 name: Knots (SHA256) Companion
-version: "32.1.1"
+version: "32.1.2"
 tagline: A pruned Bitcoin Knots node for the SHA256 chain, to run beside your main one
 description: >-
   A Bitcoin Knots node on the SHA256 chain: the same chain your Bitcoin or
@@ -67,6 +67,15 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
+  Fixes Bitcoin refusing to start after the update to 32.1.1 when the Custom
+  bitcoin.conf overrides on the Advanced tab set bytespersigop,
+  bytespersigopstrict or maxscriptsize to a value outside 0 to 4294967295, such
+  as -1. Such a line is
+  changed to the value earlier versions used, so the node starts and behaves as
+  before.
+
+
+  From 32.1.1:
   Bitcoin Knots SHA256 32.1 (32.1.knots-sha256.20261130), built on Bitcoin Core
   32.1. It brings in Bitcoin Knots 29.5.1's policy and fixes: a public key in a
   spent witness script now counts as a real key only if a signature was

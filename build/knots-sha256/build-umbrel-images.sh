@@ -26,9 +26,9 @@
 set -euo pipefail
 
 # App image version: the Bitcoin Knots SHA256 base (32.1) plus this image's own
-# revision (32.1.1 = 32.1, revision 1). The node release inside is set by KNOTS_SHA256_VERSION in the fork's
+# revision (32.1.2 = 32.1, revision 2). The node release inside is set by KNOTS_SHA256_VERSION in the fork's
 # Dockerfile.
-VERSION="32.1.1"
+VERSION="32.1.2"
 IMAGE="paulscode/umbrel-bitcoin-knots-sha256:${VERSION}"
 PLATFORMS="linux/amd64,linux/arm64"
 
