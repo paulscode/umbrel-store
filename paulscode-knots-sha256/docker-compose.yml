@@ -27,7 +27,7 @@ services:
   # the companion is seeded with it off, because it pairs with Datum (SHA256)
   # Companion instead.
   app:
-    image: paulscode/umbrel-bitcoin-knots-sha256:32.1.2@sha256:6a576e416371eca028f5deefb431cf0b31a09bbcfb1e5650d1f18aab74ec0fed
+    image: paulscode/umbrel-bitcoin-knots-sha256:32.1.3@sha256:1b8f2c2b11f67d3725ad68a1176a585fc74e1ed06a9294ec2e5a9b0905678021
     user: "1000:1000"
     restart: on-failure
     # bitcoind flushes its chainstate on shutdown, and a stop that does not wait
