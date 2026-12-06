@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-lightning-fork
 category: bitcoin
 name: Lightning Fork
-version: "0.21.8-beta-blake2b.24.5"
+version: "0.21.8-beta-blake2b.24.6"
 tagline: A Lightning Network node for the Bitcoin BLAKE2b chain
 description: >-
   Lightning Fork is LND with the changes needed to follow the Bitcoin BLAKE2b
@@ -83,6 +83,24 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
+  - Offers: paying an offer from a private node whose only channel is with
+  this node now works. The private node made the invoice but could never
+  send it back, because this node told it to reply through one of its other
+  peers, which the private node can't reach, and the payment timed out. It
+  now asks for the reply over the channel the two nodes share. Only the
+  paying node needs this release (reported by GaltRanch).
+
+  - Resize Channels: the channel list (lncli listchannels, and apps that
+  read it) now shows the reserves and the in-flight limit in force on the
+  current connection. It showed the stored values, which can be higher than
+  what this node's own payments keep to on the reconnection where a limit
+  rises, or after the peer goes back to an earlier release (from
+  Kilombino).
+
+
+  From 0.21.8-beta-blake2b.24.5, if you are updating from an earlier
+  version:
+
   - Resize Channels: a resize now raises how much a channel can have in
   flight at once. That limit is set at opening from the channel's size (99%
   of it), and a resize never changed it, so a channel opened at 1,000,000
