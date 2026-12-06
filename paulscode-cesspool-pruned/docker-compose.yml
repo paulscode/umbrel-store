@@ -16,7 +16,7 @@ services:
   # carries for a plain `docker run`: two of them would only log a warning.
 
   web:
-    image: ghcr.io/paulscode/cesspool-pruned:v0.2.0-pruned.1@sha256:bd06a66e8bb43d8f3a8eed1480db99fee4802a3af0b30c9680acbc110b9ed618
+    image: ghcr.io/paulscode/cesspool-pruned:v0.3.0-pruned.5@sha256:7fc1d5e0a00d4d68c6f01b61d2eac57373736c376d79d762e16c6ec16f9116db
     user: "1000:1000"
     init: true
     restart: on-failure
@@ -31,6 +31,10 @@ services:
       # it and writes data/settings.json, which the updater reads. The app
       # proxy's Umbrel login is what keeps anyone else from using it.
       CESSPOOL_SETTINGS_PAGE: "1"
+      # The updater serves two things nginx here passes on: the mempool's pages' data, from the
+      # mempool watcher's memory (/d/m/), and Check a transaction's checker (/tx/preview/check). The
+      # two containers do not share loopback, so this is the updater's own address on the app's network.
+      CESSPOOL_UPDATER_HOST: $APP_CESSPOOL_PRUNED_UPDATER_IP
     volumes:
       # Writable for data/settings.json alone; everything else here is the
       # updater's. nginx's pid and temporary files go under /tmp, and it keeps
@@ -42,7 +46,7 @@ services:
 
   updater:
     # The same image as `web`, and the same digest once it is pinned.
-    image: ghcr.io/paulscode/cesspool-pruned:v0.2.0-pruned.1@sha256:bd06a66e8bb43d8f3a8eed1480db99fee4802a3af0b30c9680acbc110b9ed618
+    image: ghcr.io/paulscode/cesspool-pruned:v0.3.0-pruned.5@sha256:7fc1d5e0a00d4d68c6f01b61d2eac57373736c376d79d762e16c6ec16f9116db
     user: "1000:1000"
     init: true
     restart: on-failure
@@ -100,6 +104,13 @@ services:
       # 0.6 MB on the BLAKE2b chain and about 8 MB on the SHA256 chain.
       CESSPOOL_MAX_GB: "50"
       CESSPOOL_SETTINGS_PAGE: "1"
+      # The mempool's data and the transaction checker listen on this container's address, for the
+      # web container (see `web`), and answer only it: another app on Umbrel's network cannot load
+      # them directly (what the site shows through the web container is another matter, as before).
+      # Only the checker asks the node anything for a request, one check at a time, broadcasting
+      # nothing. These need image v0.3.0-pruned.3 or later.
+      CESSPOOL_UPDATER_BIND: $APP_CESSPOOL_PRUNED_UPDATER_IP
+      CESSPOOL_UPDATER_ALLOW: $APP_CESSPOOL_PRUNED_IP
 
       # The Lightning pages. `auto`: the updater picks at start, after it knows
       # the chain. On the BLAKE2b chain, Lightning Fork, if its read-only

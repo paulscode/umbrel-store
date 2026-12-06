@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-cesspool-pruned
 category: bitcoin
 name: Cesspool Pruned
-version: "0.2.0.0"
+version: "0.3.0.0"
 tagline: Grades every block for spam, and works with a pruned node
 description: >-
   Your own cesspool.lol: every block your node sees, and every transaction in
@@ -15,7 +15,7 @@ description: >-
 
 
   Each transaction, with the coins it spends, is run through the policy code
-  of Plumb 10, once with stock Knots 29.5's defaults and once with Plumb's, so
+  of Plumb 17, once with stock Knots 29.5.1's defaults and once with Plumb's, so
   the site and a node running that code cannot disagree about a transaction.
   On the SHA256 chain Bitcoin Core 31's defaults are compared too. The result
   is a set of static pages: a grade for every block, a page for every
@@ -77,6 +77,20 @@ description: >-
   server reach.
 
 
+  MEMPOOL
+
+
+  The app also follows your node's mempool: a Mempool page shows what is
+  waiting to be mined, each transaction graded as it arrives, and the blocks
+  your node would make next. A transaction's page finds it while it waits and
+  follows it into a block, and each block page gets an audit: what the miner
+  added that your node's own block template did not have, and what it left
+  out. Check a transaction grades a signed transaction or PSBT you paste in
+  and says whether your node would accept it, without sending it anywhere.
+  The mempool view is on by default and can be turned off on the About page,
+  under Settings.
+
+
   LIGHTNING
 
 
@@ -126,20 +140,32 @@ backupIgnore:
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Grades on Plumb 17 and Bitcoin Knots 29.5.1, as cesspool.lol does. Plumb
-  17 counts more kinds of data than Plumb 10: witness items no verified
-  signature check used, unproven keys across a transaction's inputs, and
-  runs of small outputs. So some transactions that graded clean or gray
-  water now grade sewage. Every block already stored is graded again after
-  the update, newest first, between new blocks; the pages change as it goes.
+  Cesspool now follows your node's mempool.
 
 
-  Also new from cesspool.lol: a Monthly page charting the sewage share month
-  by month with Knots and Plumb releases marked, and jars drawn to the
-  block's true weight.
+  A new Mempool page, "the holding tank": what is waiting to be mined, every
+  transaction graded clean, gray water or sewage as it arrives, the blocks
+  your node would make (the first being its own next block, graded as a mined
+  block is), fee levels, a history chart, the latest arrivals and
+  replacements, with filters by grade and kind.
 
 
-  Nothing you have set changes.
+  A transaction page now finds a transaction that is still waiting, says
+  where it stands in line, and follows it into a block, or shows that it was
+  replaced or left the mempool.
+
+
+  Each block page gets an audit: what the miner added that your node's own
+  template did not have, and what it left out. Pool pages and Past the
+  Defaults sum them up.
+
+
+  Check a transaction: paste a signed transaction or PSBT to see its grade
+  and whether your node would accept it. Nothing is sent anywhere.
+
+
+  The mempool view is on by default; the About page's Settings turn it off.
+  Nothing else you have set changes.
 
 submitter: Paul Lamb
 submission: https://github.com/paulscode/umbrel-store
