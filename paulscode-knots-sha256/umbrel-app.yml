@@ -4,7 +4,7 @@ implements:
   - bitcoin
 category: bitcoin
 name: Knots (SHA256) Companion
-version: "32.1.3"
+version: "32.1.4"
 tagline: A pruned Bitcoin Knots node for the SHA256 chain, to run beside your main one
 description: >-
   A Bitcoin Knots node on the SHA256 chain: the same chain your Bitcoin or
@@ -67,6 +67,14 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
+  A cluster size limit that the update to 32.1.3 set automatically (from a
+  limitclustersize below 0 in the Custom bitcoin.conf overrides) now follows
+  Max mempool size and Blocks only, so changing either can no longer stop
+  Bitcoin from starting. Such a line is marked "# automatic: ..."; a limit you
+  set yourself is left as it is.
+
+
+  From 32.1.3:
   Fixes Bitcoin refusing to start when the Custom bitcoin.conf overrides on the
   Advanced tab set limitclustersize below 0 (such as -1, which meant no cluster
   size limit). Such a line now becomes the largest cluster size limit your
