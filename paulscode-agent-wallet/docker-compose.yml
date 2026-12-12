@@ -11,7 +11,7 @@ services:
   # entrypoint (docker_entrypoint_umbrel.sh, baked into the image) wires the
   # environment below to the app's runtime config.
   web:
-    image: paulscode/agent-wallet-umbrel:0.4.19.0@sha256:22d1bb3596fb8e89c6b0e18b1c4c0e02fd96e7f5ea426b012cb2fc4335dab254
+    image: paulscode/agent-wallet-umbrel:0.4.20.0@sha256:a1d818ed4b86017a3e6818b4a210c565d10901d87bfe3ff670263800b90f4115
     restart: on-failure
     stop_grace_period: 5m
     volumes:
