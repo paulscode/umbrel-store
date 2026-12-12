@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-lightning-fork
 category: bitcoin
 name: Lightning Fork
-version: "0.21.8-beta-blake2b.24.6"
+version: "0.21.8-beta-blake2b.24.7"
 tagline: A Lightning Network node for the Bitcoin BLAKE2b chain
 description: >-
   Lightning Fork is LND with the changes needed to follow the Bitcoin BLAKE2b
@@ -83,6 +83,27 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
+  - Resize Channels: after a resize that adds funds, the largest single
+  payment the channel carries (its max HTLC, as shown to the network) now
+  grows with the channel when the old size was what limited it, as with a
+  Core Lightning peer. It stayed at the old size, so this node's own payments
+  above it in one part found no route (reported by Kilombino). Channels
+  resized before this release catch up at their next reconnection. A max HTLC
+  you set yourself stays as you set it.
+
+  - Resize Channels: on the reconnection where a resize's higher in-flight
+  limit takes effect, a channel policy change (lncli updatechanpolicy, or an
+  app that sets fees and limits) no longer accepts a max HTLC above what this
+  node's own payments keep to on that connection.
+
+  - Resize Channels: the first reconnection after a resize no longer sends the
+  peer the channel's old announcement messages, which the Core Lightning port
+  could refuse and drop the connection once over (from Kilombino).
+
+
+  From 0.21.8-beta-blake2b.24.6, if you are updating from an earlier
+  version:
+
   - Offers: paying an offer from a private node whose only channel is with
   this node now works. The private node made the invoice but could never
   send it back, because this node told it to reply through one of its other
