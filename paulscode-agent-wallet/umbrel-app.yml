@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-agent-wallet
 category: bitcoin
 name: Agent Wallet
-version: "0.4.18.0"
+version: "0.4.19.0"
 tagline: A self-custodial Bitcoin & Lightning wallet with an automation API
 description: >-
   Agent Wallet is a self-custodial Bitcoin and Lightning wallet that connects to
@@ -73,12 +73,15 @@ defaultUsername: ""
 defaultPassword: ""
 deterministicPassword: true
 releaseNotes: >-
-  Tracks upstream Agent Wallet v0.4.18. Fixes an Efficient/bootstrap inbound
-  build that could get stuck on "recycling (confirming)" even after the recycle
-  succeeded on-chain — the round now finalizes correctly (in the rare case where
-  the swap completed but its transaction id wasn't recorded) and the build
-  continues to the next round. Carries forward v0.4.17 (retry a failed build),
-  v0.4.16 (failed-build banner), v0.4.15 (anchor-reserve sizing), and all earlier
-  0.4.x work.
+  Tracks upstream Agent Wallet v0.4.19. Boltz swap terms are now checked in
+  full before the wallet funds or pays a swap, which closes a way a dishonest
+  Boltz could take your on-chain funds on a submarine swap. Boltz claims are no
+  longer reported as failed after they broadcast, and the fallback claim and
+  refund for when Boltz will not co-sign now build valid transactions. Bitcoin
+  claims and refunds are also broadcast through your own LND. The BOLT 12
+  gateway gets its list of peer addresses again, which it needs to reply to a
+  payer it is not connected to, and no longer fills the log. Security updates:
+  Python, Node and Rust dependencies with published advisories, LDK 0.2.7 in
+  the BOLT 12 gateway, Node 24, and current Python and Debian images.
 submitter: Paul Lamb
 submission: https://github.com/paulscode/umbrel-store
