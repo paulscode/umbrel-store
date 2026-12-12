@@ -231,12 +231,13 @@ services:
   # authenticates the same whether it is pointed at the node or at the proxy,
   # and no second secret is generated, stored or shared by this app.
   proxy:
-    # Our build of upstream v0.8.2, which answers JSON-RPC 2.0 requests in kind
-    # and keeps a batch's replies in request order, with three changes of ours on
-    # top. The witness-commitment check and the read-once passthrough cookie
-    # (PR #34) that the v0.8.0 line carried are upstream since 0.8.1.
+    # Our build of upstream 0.8.5, with BLAKE2b support on top. Upstream declined
+    # that part (#33) as out of scope and took the chain-agnostic pieces instead
+    # (#38, in 0.8.5): every peer message read as a checked frame, a fetched block
+    # validated off the executor and served as the bytes the peer sent, and the
+    # node's verbose header fields passed through unchanged. So this fork stays.
     #
-    # BLAKE2b header support, still open upstream as PR #33. Without it the proxy
+    # BLAKE2b header support. Without it the proxy
     # cannot parse a 164-byte header, and it parses the block for any request it
     # intercepts, so every verbose `getblock` and every intercepted
     # `getrawtransaction` above block 961640 came back "IO error: failed to fill
@@ -262,9 +263,8 @@ services:
     # could not fetch one pruned post-split block and indexing stopped.
     #
     # This is the same image the StartOS package runs; the two lines were split
-    # and are now one. Swap back to ghcr.io/start9labs/btc-rpc-proxy once #33 is
-    # merged.
-    image: paulscode/btc-rpc-proxy:v0.8.4-blake2b.1@sha256:7826eaa258ec4598a96bbd87c80e671f2a362800e52b3f15d5b152b8e7daa169
+    # and are now one.
+    image: paulscode/btc-rpc-proxy:v0.8.5-blake2b.1@sha256:6f94e7f16a9e3a3d899828eaad50a319ef2958bdc60c778541caee6c1d6bb496
     restart: on-failure
     environment:
       BITCOIND_HOST: ${APP_BITCOIN_NODE_IP}

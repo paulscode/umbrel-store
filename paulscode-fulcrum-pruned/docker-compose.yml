@@ -90,11 +90,11 @@ services:
   # compose file records why each line is there: the cookie wait (the proxy loads
   # its passthrough users once, at startup), rpcauth found through includeconf,
   # accepting both the node's rpcauth and its cookie, default_fetch_blocks,
-  # max_peer_concurrency and the block cache. v0.8.4-blake2b.1 parses 164-byte
-  # headers and advertises NODE_BLAKE2B, which Knots 29.4.3 requires before it
-  # serves any block past the BLAKE2b split.
+  # max_peer_concurrency and the block cache. v0.8.5-blake2b.1 parses 164-byte
+  # headers and advertises NODE_BLAKE2B when the node does, which Knots 29.4.3
+  # requires before it serves any block past the BLAKE2b split.
   proxy:
-    image: paulscode/btc-rpc-proxy:v0.8.4-blake2b.1@sha256:7826eaa258ec4598a96bbd87c80e671f2a362800e52b3f15d5b152b8e7daa169
+    image: paulscode/btc-rpc-proxy:v0.8.5-blake2b.1@sha256:6f94e7f16a9e3a3d899828eaad50a319ef2958bdc60c778541caee6c1d6bb496
     restart: on-failure
     environment:
       BITCOIND_HOST: ${APP_BITCOIN_NODE_IP}

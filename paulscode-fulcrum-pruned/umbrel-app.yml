@@ -6,7 +6,7 @@ implements:
   - paulscode-electrs-pruned
 category: bitcoin
 name: Fulcrum Pruned
-version: "2.1.4.3"
+version: "2.1.4.4"
 tagline: A fast Electrum server for a pruned node
 description: >-
   Fulcrum, the fast Electrum server, made to work with a pruned Bitcoin node, on
@@ -96,6 +96,17 @@ backupIgnore:
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  The proxy inside this app is now v0.8.5-blake2b.1, built on btc-rpc-proxy
+  0.8.5. It checks the size and checksum of every message a peer sends before
+  reading it, checks a block fetched from a peer without holding up other
+  requests, and passes along every header field the node reports for a pruned
+  block. Routine peer messages no longer show up as warnings in its log. Nothing
+  you have set changes, and no reindex is needed.
+
+
+  FROM 2.1.4.3:
+
+
   The proxy inside this app is now v0.8.4-blake2b.1, built on btc-rpc-proxy
   0.8.4. It refuses a block fetched from a peer that repeats a transaction,
   which could otherwise carry a forged transaction list under a valid block
