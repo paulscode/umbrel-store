@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-agent-wallet
 category: bitcoin
 name: Agent Wallet
-version: "0.4.20.0"
+version: "0.4.21.0"
 tagline: A self-custodial Bitcoin & Lightning wallet with an automation API
 description: >-
   Agent Wallet is a self-custodial Bitcoin and Lightning wallet that connects to
@@ -73,20 +73,13 @@ defaultUsername: ""
 defaultPassword: ""
 deterministicPassword: true
 releaseNotes: >-
-  Tracks upstream Agent Wallet v0.4.20. A swap Boltz has already locked up can
-  now be finished without Boltz: the fallback claim and refund find the swap
-  on chain when Boltz cannot be asked, a swap you already paid is no longer
-  marked failed when Boltz stops answering, and a failed fallback claim can be
-  tried again. Restarts no longer hand Anonymize swaps to the wallet's own swap
-  processor, or Braiins deposits paid from another wallet to your node.
-  Anonymize can now refund an on-chain swap, also after its operator goes
-  away; its claims go out through its own operator and connection, and a claim
-  the operator does not take is sent anyway. Claims and refunds pay a current
-  fee rate, with a cap, a swap's timeout is checked before the wallet pays or
-  funds it, and before a claim reveals your preimage the lockup must be on
-  chain in full. Boltz is still the only swap service in this version and may
-  not complete swaps until it is fully back; if it never locks up a swap you
-  paid, the Lightning payment comes back when the swap times out. Support for
-  other swap services is planned for the next release.
+  Tracks upstream Agent Wallet v0.4.21. Fixes new installs of 0.4.20, which
+  stopped at the database setup on their first start. Installs that updated to
+  0.4.20 were not affected. Also carries everything in 0.4.20: a swap Boltz has
+  already locked up can be finished without Boltz, your preimage only goes out
+  for a lockup that is on chain in full, Anonymize can refund on-chain swaps and
+  sends claims through its own connection, and claims and refunds pay a current
+  fee rate, with a cap. Boltz is still the only swap service in this version;
+  support for other swap services is planned for the next release.
 submitter: Paul Lamb
 submission: https://github.com/paulscode/umbrel-store
