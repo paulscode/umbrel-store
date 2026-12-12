@@ -157,7 +157,7 @@ services:
   # exports.sh), the dashboard refuses one that follows the other chain, and
   # links otherwise fall back to mempool.guide.
   app:
-    image: paulscode/umbrel-lightning-fork:1.3.2-blake2b.24.4@sha256:d9392d60793883190ec7444086c7a138eb2e02cfe6d9967fc49a577e48b55a5b
+    image: paulscode/umbrel-lightning-fork:1.3.2-blake2b.24.8@sha256:dc3173698565d2426be9768e8d9cfefce6e95fba72d528a6958c870d925a40c4
     restart: on-failure
     volumes:
       - "${APP_LIGHTNING_FORK_NODE_DATA_DIR}:/data/.lnd"
@@ -237,7 +237,7 @@ services:
   # and a wallet on the LAN agree.
   lnd:
     hostname: "${DEVICE_DOMAIN_NAME}" # Needed so LND can generate a valid cert
-    image: paulscode/lightning-fork:0.21.8-beta-blake2b.24.7@sha256:97fcb80da452efdb16ad7847ca72dcee1d1e5337b2e5350f3e72beb583dc8300
+    image: paulscode/lightning-fork:0.21.8-beta-blake2b.24.8@sha256:863dd38843908271a01dd2d576f635cd324607eb5325ea6887db3f7e8308a297
     command: "${APP_LIGHTNING_FORK_COMMAND}"
     user: 1000:1000
     restart: unless-stopped
