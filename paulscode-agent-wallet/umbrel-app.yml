@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: paulscode-agent-wallet
 category: bitcoin
 name: Agent Wallet
-version: "0.4.21.0"
+version: "0.5.0.0"
 tagline: A self-custodial Bitcoin & Lightning wallet with an automation API
 description: >-
   Agent Wallet is a self-custodial Bitcoin and Lightning wallet that connects to
@@ -13,11 +13,10 @@ description: >-
   It uses your installed Electrum indexer (Electrs or Fulcrum) for on-chain
   lookups, and an optional Mempool explorer for fee estimates and links (falling
   back to the public mempool.space API when none is installed). It also bundles a
-  BOLT 12 onion-message gateway and an optional, experimental Anonymize feature
-  with an optional Liquid hop.
+  BOLT 12 onion-message gateway and an optional, experimental Anonymize feature.
 
 
-  The wallet runs its own PostgreSQL, Redis, and Tor inside one container — the
+  The wallet runs its own PostgreSQL, Redis, and Tor inside one container, the
   same image contract as the Agent Wallet StartOS package.
 
 
@@ -33,21 +32,21 @@ description: >-
   🛠️ REQUIREMENTS
 
 
-  - Lightning Node (LND) — required.
+  - Lightning Node (LND): required.
 
-  - Electrs — required (the on-chain indexer). Fulcrum also works: it re-exports
+  - Electrs: required (the on-chain indexer). Fulcrum also works: it re-exports
     the same connection variables, so either indexer satisfies the app.
 
-  - Mempool — optional (the official Mempool); used for fee
-    estimates when present, otherwise the public mempool.space API is used.
+  - Mempool: optional (the official Mempool); used for fee estimates when
+    present, otherwise the public mempool.space API is used.
 
 
   ⚙️ CONFIGURATION
 
 
-  Feature toggles default to sensible values (BOLT 12 on, Braiins deposits on,
-  Anonymize off, Liquid off). To change them, edit the environment block of the
-  app's docker-compose.yml. See the store README for details.
+  Feature toggles default to sensible values (BOLT 12 on, Anonymize off). To
+  change them, edit the environment block of the app's docker-compose.yml. See
+  the store README for details.
 
 
   For more information: https://github.com/paulscode/agent-wallet
@@ -73,13 +72,16 @@ defaultUsername: ""
 defaultPassword: ""
 deterministicPassword: true
 releaseNotes: >-
-  Tracks upstream Agent Wallet v0.4.21. Fixes new installs of 0.4.20, which
-  stopped at the database setup on their first start. Installs that updated to
-  0.4.20 were not affected. Also carries everything in 0.4.20: a swap Boltz has
-  already locked up can be finished without Boltz, your preimage only goes out
-  for a lockup that is on chain in full, Anonymize can refund on-chain swaps and
-  sends claims through its own connection, and claims and refunds pay a current
-  fee rate, with a cap. Boltz is still the only swap service in this version;
-  support for other swap services is planned for the next release.
+  Tracks upstream Agent Wallet v0.5.0. Before updating, finish or cancel any
+  Braiins deposit. Swaps now go to SATS Routing, then Middle Way; Boltz stays
+  only for swaps made with it. Each swap shows its service, limits come from the
+  services (up to 10,000,000 sats), and you never pay a service more than the
+  fee you were shown. Removed: Braiins deposits (a banner offers a refund for any
+  old deposit still in a swap lockup), the Liquid option in Anonymize (it never
+  actually routed through Liquid, so no funds are affected), and Mempool BIP-110
+  detection (with it installed, the wallet now uses the public mempool.space;
+  install the official Mempool to keep a local one). Anonymize amount sizes are
+  100,000 to 2,000,000 sats, and a failed Anonymize startup check no longer
+  stops the wallet.
 submitter: Paul Lamb
 submission: https://github.com/paulscode/umbrel-store
